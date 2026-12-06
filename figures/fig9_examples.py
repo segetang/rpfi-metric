@@ -93,7 +93,8 @@ def main():
         ax.set_xlim(0, 10); ax.set_yticks([])
         ax.set_title(f"({'ABCD'[k]})", fontsize=15,
                      loc="left", fontweight="bold")
-        ax.set_title(f"HR MAE {r.HR_MAE_bpm:.2f} bpm   RPFI {r.RPFI:.2f}", fontsize=11, loc="right")
+        ax.set_title(f"HR MAE {r.HR_MAE_bpm:.2f} bpm   RPFI {r.RPFI:.2f}   (BMS {r.s_SHAPE:.2f}, WCR {r.s_WCR:.2f}, BTA {r.s_RHY:.2f})",
+                     fontsize=10, loc="right")
         if k == len(rows) - 1:
             ax.set_xlabel("Time (s)")
         if k == 0:
@@ -103,7 +104,6 @@ def main():
         ph = np.arange(ST.N_PHASE) / ST.N_PHASE
         ax.plot(ph, tr, color=REF, lw=1.8); ax.plot(ph, tp, color=PRED2, lw=1.6)
         ax.set_yticks([]); ax.set_xticks([0, 0.5, 1])
-        ax.set_title(f"BMS {r.s_SHAPE:.2f}  WCR {r.s_WCR:.2f}  BTA {r.s_RHY:.2f}", fontsize=9, loc="right")
         if k == len(rows) - 1:
             ax.set_xlabel("Beat phase")
     save(fig, "fig9_examples")
