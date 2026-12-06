@@ -58,7 +58,7 @@ for ds in ("ubfc", "pure"):
     d = mu[mu.dataset == ds]
     ax.scatter(d.sh_SHAPE, d.MORPH_ERR, s=12, alpha=0.55, lw=0, color=DATASET[ds], label=DS_NAME[ds])
 r = spearmanr(mu.sh_SHAPE, mu.MORPH_ERR)[0]
-ax.set_xlabel("$1-s_{\\mathrm{BMS}}$ (gated units = 1)"); ax.set_ylabel("Morphology error (pyPPG, SD units)")
+ax.set_xlabel("$1-s_{\\mathrm{BMS}}$ (undefined units = 1)"); ax.set_ylabel("Morphology error (pyPPG, SD units)")
 ax.legend(loc="upper left", frameon=False, markerscale=1.8)
 print(f"Exp2: {len(mu)} units, {mu.participant_key.nunique()} participants, rho {r:.3f}")
 panel_label(ax, "A", f"Morphology, $\\rho$ = {r:.2f}")
