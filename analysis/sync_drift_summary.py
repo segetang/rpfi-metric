@@ -40,8 +40,9 @@ print(out.round(3).to_string(index=False))
 save(out, "sync_drift_summary.csv")
 
 # Lag summary per condition (Supplementary Table S1, main text Sec. IV-C): median |lag| for learned models and POS,
-# share of units beyond the quarter-cycle cap, polarity-flag rate, and the share of lag variance that is common to
-# all models of the same participant.
+# signed median lag and share of units in which the prediction lags the reference (positive lag), share of units
+# beyond the quarter-cycle cap, polarity-flag rate, and the share of lag variance that is common to all models of
+# the same participant.
 v = pd.read_csv(RES / "scores" / "rpfi_v2_ALL.csv")
 lag_rows = []
 for c, g in v.groupby("condition", sort=False):
@@ -50,6 +51,8 @@ for c, g in v.groupby("condition", sort=False):
     for lab, sub in (("learned", g[g.model != "pos"]), ("POS", g[g.model == "pos"])):
         if len(sub):
             lag_rows.append(dict(condition=c, models=lab, abs_lag_ms_median=1000 * sub.lag_s.abs().median(),
+                                 signed_lag_ms_median=1000 * sub.lag_s.median(),
+                                 n_units=int(sub.lag_s.notna().sum()), n_pred_lags=int((sub.lag_s > 0).sum()),
                                  capped=sub.lag_capped.mean(), polarity_flag=sub.polarity_suspect.mean(),
                                  participant_share_of_lag_variance=share))
 lag = pd.DataFrame(lag_rows)
