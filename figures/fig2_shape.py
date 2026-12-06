@@ -98,7 +98,7 @@ ax.axhline(0, color="#bbbbbb", lw=0.8)
 ax.plot(ph[1:], vr / np.abs(vr).max(), color=REF, lw=2.0, label="Reference VPG")
 ax.plot(ph[1:], vp / np.abs(vp).max(), color=PRED, lw=2.0, label="Prediction VPG")
 ax.set_xlabel("Beat phase"); ax.set_yticks([]); ax.set_xlim(0, 1)
-ax.text(0.01, 0.96, f"$r_{{\\mathrm{{VPG}}}}$ = {sh['r_vpg']:.2f}   $\\rightarrow$   $s_{{\\mathrm{{SHAPE}}}}$ = {res['s_SHAPE']:.2f}",
+ax.text(0.01, 0.96, f"$r_{{\\mathrm{{VPG}}}}$ = {sh['r_vpg']:.2f}   $\\rightarrow$   $s_{{\\mathrm{{BMS}}}}$ = {res['s_SHAPE']:.2f}",
         transform=ax.transAxes, fontsize=10, va="top", bbox=dict(boxstyle="round", fc="white", ec="#999999", lw=0.6))
 lo, hi = ax.get_ylim(); ax.set_ylim(lo, hi + 0.3 * (hi - lo))
 panel_label(ax, "C", "VPG templates")

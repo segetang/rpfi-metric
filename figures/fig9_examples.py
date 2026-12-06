@@ -103,7 +103,7 @@ def main():
         ph = np.arange(ST.N_PHASE) / ST.N_PHASE
         ax.plot(ph, tr, color=REF, lw=1.8); ax.plot(ph, tp, color=PRED2, lw=1.6)
         ax.set_yticks([]); ax.set_xticks([0, 0.5, 1])
-        ax.set_title(f"S {r.s_SHAPE:.2f}  W {r.s_WCR:.2f}  R {r.s_RHY:.2f}", fontsize=10, loc="right")
+        ax.set_title(f"BMS {r.s_SHAPE:.2f}  WCR {r.s_WCR:.2f}  BTA {r.s_RHY:.2f}", fontsize=9, loc="right")
         if k == len(rows) - 1:
             ax.set_xlabel("Beat phase")
     save(fig, "fig9_examples")

@@ -86,7 +86,7 @@ te = pd.concat([p1, ho["pure"]], ignore_index=True)
 FLOOR = 1e-4
 from matplotlib.patches import Patch
 for j, (cols, labels, letter, title, ylab) in enumerate([
-        ([lambda d: d.SHAPE, lambda d: d.RHY, lambda d: 1 - d.WCR], ["SHAPE", "RHY", "WCR"], "B",
+        ([lambda d: d.SHAPE, lambda d: d.RHY, lambda d: 1 - d.WCR], ["BMS", "BTA", "WCR"], "B",
          "RPFI profile", "deficit $1-s$ (log)"),
         ([lambda d: 1 - d.Pearson, lambda d: d.RMSE, lambda d: d.HR_MAE], ["$1-r$", "RMSE", "HR MAE"], "C",
          "Conventional metrics", "value (log)")]):

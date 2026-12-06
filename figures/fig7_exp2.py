@@ -58,7 +58,7 @@ for ds in ("ubfc", "pure"):
     d = mu[mu.dataset == ds]
     ax.scatter(d.sh_SHAPE, d.MORPH_ERR, s=12, alpha=0.55, lw=0, color=DATASET[ds], label=DS_NAME[ds])
 r = spearmanr(mu.sh_SHAPE, mu.MORPH_ERR)[0]
-ax.set_xlabel("$1-s_{\\mathrm{SHAPE}}$ (gated units = 1)"); ax.set_ylabel("Morphology error (pyPPG, SD units)")
+ax.set_xlabel("$1-s_{\\mathrm{BMS}}$ (gated units = 1)"); ax.set_ylabel("Morphology error (pyPPG, SD units)")
 ax.legend(loc="upper left", frameon=False, markerscale=1.8)
 print(f"Exp2: {len(mu)} units, {mu.participant_key.nunique()} participants, rho {r:.3f}")
 panel_label(ax, "A", f"Morphology, $\\rho$ = {r:.2f}")
@@ -66,15 +66,15 @@ panel_label(ax, "A", f"Morphology, $\\rho$ = {r:.2f}")
 # (B)
 ax = fig.add_subplot(gs[0, 1])
 rows = corr_bars(mu, "MORPH_ERR", [
-    ("$1-s_{\\mathrm{SHAPE}}$", lambda x: x.sh_SHAPE, COMP["SHAPE"]),
+    ("$1-s_{\\mathrm{BMS}}$", lambda x: x.sh_SHAPE, COMP["SHAPE"]),
     ("$1-$WCR", lambda x: 1 - x.WCR_new, COMP["WCR"]),
-    ("$1-s_{\\mathrm{RHY}}$", lambda x: x.RHY, COMP["RHY"]),
+    ("$1-s_{\\mathrm{BTA}}$", lambda x: x.RHY, COMP["RHY"]),
     ("$1-$Pearson $r$", lambda x: 1 - x.Pearson, GRAY),
     ("RMSE", lambda x: x.RMSE, GRAY),
     ("HR MAE", lambda x: x.HR_MAE_bpm, GRAY),
     ("$-$SNR", lambda x: -x.SNR_dB, GRAY)], A.cboot, [
-    ("SHAPE | conv.", lambda d: A.partial_spearman(d.sh_SHAPE.values, d.MORPH_ERR.values, d[A.CONV].values)),
-    ("SHAPE | conv. + SNR", lambda d: A.partial_spearman(d.sh_SHAPE.values, d.MORPH_ERR.values,
+    ("BMS | conv.", lambda d: A.partial_spearman(d.sh_SHAPE.values, d.MORPH_ERR.values, d[A.CONV].values)),
+    ("BMS | conv. + SNR", lambda d: A.partial_spearman(d.sh_SHAPE.values, d.MORPH_ERR.values,
                                                        d[A.CONV + ["SNR_dB"]].values))])
 draw_bars(ax, rows)
 panel_label(ax, "B", "Morphology error")
@@ -85,7 +85,7 @@ for ds in ("ubfc", "pure"):
     d = iu[iu.dataset == ds]
     ax.scatter(d.RHY, d.PRV_ERR, s=12, alpha=0.55, lw=0, color=DATASET[ds], label=DS_NAME[ds])
 r = spearmanr(iu.RHY, iu.PRV_ERR)[0]
-ax.set_xlabel("$1-s_{\\mathrm{RHY}}$"); ax.set_ylabel("Instantaneous-HR tracking error (bpm)")
+ax.set_xlabel("$1-s_{\\mathrm{BTA}}$"); ax.set_ylabel("Instantaneous-HR tracking error (bpm)")
 ax.legend(loc="upper left", frameon=False, markerscale=1.8)
 print(f"Exp2c: {len(iu)} units, {iu.key.nunique()} participants, rho {r:.3f}")
 panel_label(ax, "C", f"Beat timing, $\\rho$ = {r:.2f}")
@@ -93,16 +93,16 @@ panel_label(ax, "C", f"Beat timing, $\\rho$ = {r:.2f}")
 # (D)
 ax = fig.add_subplot(gs[1, 1])
 rows = corr_bars(iu, "PRV_ERR", [
-    ("$1-s_{\\mathrm{RHY}}$", lambda x: x.RHY, COMP["RHY"]),
+    ("$1-s_{\\mathrm{BTA}}$", lambda x: x.RHY, COMP["RHY"]),
     ("$1-$F1", lambda x: 1 - x.F1, COMP["RHY"]),
     ("nIBIE", lambda x: x.nIBIE, COMP["RHY"]),
     ("$1-$WCR (aligned)", lambda x: x.bWCRa, COMP["WCR"]),
-    ("$1-s_{\\mathrm{SHAPE}}$", lambda x: x.sh_SHAPE, COMP["SHAPE"]),
+    ("$1-s_{\\mathrm{BMS}}$", lambda x: x.sh_SHAPE, COMP["SHAPE"]),
     ("RMSE", lambda x: x.RMSE, GRAY),
     ("HR MAE", lambda x: x.HR_MAE, GRAY),
     ("$-$SNR", lambda x: -x.SNR_dB, GRAY)], AC.cboot, [
-    ("RHY | ctrl.", lambda d: AC.pcor(d.RHY.values, d.PRV_ERR.values, d[ctrl].values)),
-    ("RHY | ctrl. + SNR", lambda d: AC.pcor(d.RHY.values, d.PRV_ERR.values, d[ctrl + ["SNR_dB"]].values))])
+    ("BTA | ctrl.", lambda d: AC.pcor(d.RHY.values, d.PRV_ERR.values, d[ctrl].values)),
+    ("BTA | ctrl. + SNR", lambda d: AC.pcor(d.RHY.values, d.PRV_ERR.values, d[ctrl + ["SNR_dB"]].values))])
 draw_bars(ax, rows)
 panel_label(ax, "D", "HR tracking error")
 

@@ -9,9 +9,9 @@ as a profile together with a composite score:
 
 | Component | What it measures | Score |
 |---|---|---|
-| **SHAPE** | beat morphology: correlation of the first-derivative (VPG) beat templates after lag correction and fundamental-phase alignment; undefined (score 0) when the prediction is not phase-locked to the reference beats | `s_SHAPE = clip(r_VPG, 0, 1)` |
+| **BMS** (beat morphology similarity; `SHAPE` in the code) | beat morphology: correlation of the first-derivative (VPG) beat templates after lag correction and fundamental-phase alignment; undefined (score 0) when the prediction is not phase-locked to the reference beats | `s_SHAPE = clip(r_VPG, 0, 1)` |
 | **WCR** | waveform agreement: 0.6 CCC + 0.4 Spearman, after removing a constant lag capped at a quarter cardiac cycle | `s_WCR = clip(WCR, 0, 1)` |
-| **Rhythm (RHY)** | beat timing: 1:1 beat matching within 0.15 x RR (F1) and normalized inter-beat-interval error (nIBIE) | `s_RHY = F1 * (1 - min(nIBIE, 1))` |
+| **BTA** (beat timing accuracy; `Rhythm`/`RHY` in the code) | beat timing: 1:1 beat matching within 0.15 x RR (F1) and normalized inter-beat-interval error (nIBIE) | `s_RHY = F1 * (1 - min(nIBIE, 1))` |
 
 ```
 RPFI = (s_SHAPE * s_WCR * s_RHY)^(1/3)        # equal weights, exact zero if any component is zero

@@ -31,7 +31,7 @@ PRED = "#3E7CB1"       # prediction trace
 PRED2 = "#D9534F"      # second prediction / contrast
 GRID = "#bbbbbb"
 COMP = {"SHAPE": "#3E7CB1", "WCR": "#4C9A4C", "RHY": "#B5651D", "RPFI": "#333333"}
-COMP_LABEL = {"SHAPE": "$s_{\\mathrm{SHAPE}}$", "WCR": "$s_{\\mathrm{WCR}}$", "RHY": "$s_{\\mathrm{RHY}}$",
+COMP_LABEL = {"SHAPE": "$s_{\\mathrm{BMS}}$", "WCR": "$s_{\\mathrm{WCR}}$", "RHY": "$s_{\\mathrm{BTA}}$",
               "RPFI": "RPFI"}
 FAMILY = {"shape": "#3E7CB1", "local": "#B5651D", "drift": "#4C9A4C"}
 DATASET = {"ubfc": "#3E7CB1", "pure": "#D9534F", "cohface": "#7B2D8E"}
