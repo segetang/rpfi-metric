@@ -1,4 +1,4 @@
-"""Figure 2 - SHAPE (schematic on a synthetic pulse; all numbers computed with the release code).
+"""Figure 2 - BMS (SHAPE in the code; schematic on a synthetic pulse; all numbers computed with the release code).
 
 (A) beat windows cut at the reference beats, after removing the constant lag
 (B) phase-normalized beats and their mean templates

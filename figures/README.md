@@ -8,9 +8,9 @@ text that would print below 8 pt.
 | Figure | Script | Data |
 |---|---|---|
 | 1 Pipeline (schematic) | drawn by hand (not scripted) | none |
-| 2 SHAPE | `fig2_shape.py` | synthetic pulse, release code |
+| 2 BMS | `fig2_shape.py` | synthetic pulse, release code |
 | 3 WCR with capped lag alignment | `fig3_wcr_lag.py` | synthetic pulse, release code |
-| 4 Rhythm | `fig4_rhythm.py` | synthetic pulse, release code |
+| 4 BTA | `fig4_rhythm.py` | synthetic pulse, release code |
 | 5 Targeted degradations | `fig5_degradation.py` | `results/robustness/deg17_dense_raw.csv` |
 | 6 Experiment 1 | `fig6_exp1.py` | `results/exp1/` |
 | 7 Experiments 2 and 2c | `fig7_exp2.py` | `results/exp2/`, `results/scores/` |

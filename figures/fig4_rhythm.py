@@ -1,4 +1,4 @@
-"""Figure 4 - Rhythm component (synthetic pulse; matching done with the release code).
+"""Figure 4 - BTA component (Rhythm in the code) (synthetic pulse; matching done with the release code).
 
 (A) beats detected on reference and prediction (one 10 s chunk), 1:1 matching within +/- 0.15 RR:
     matched pairs, a missed beat (FN) and a spurious beat (FP)
@@ -108,7 +108,7 @@ for x0 in range(10, 60, 10):
 ax.set_xlabel("Time (s)"); ax.set_ylabel("Inter-beat interval (ms)"); ax.set_xlim(0, 60)
 lo, hi = ax.get_ylim(); ax.set_ylim(lo, hi + 0.35 * (hi - lo))
 ax.legend(loc="upper right", ncol=2, frameon=False, fontsize=9.5)
-ax.text(0.01, 0.97, f"F1 = {res['F1']:.2f}, nIBIE = {res['nIBIE']:.3f}  $\\rightarrow$  $s_{{\\mathrm{{RHY}}}}$ = {res['s_RHY']:.2f}",
+ax.text(0.01, 0.97, f"F1 = {res['F1']:.2f}, nIBIE = {res['nIBIE']:.3f}  $\\rightarrow$  $s_{{\\mathrm{{BTA}}}}$ = {res['s_RHY']:.2f}",
         transform=ax.transAxes, va="top", fontsize=10, bbox=dict(boxstyle="round", fc="white", ec="#999999", lw=0.6))
 panel_label(ax, "B", "Inter-beat intervals of matched consecutive beats")
 

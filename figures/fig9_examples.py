@@ -3,7 +3,7 @@
 Run from the working folder that holds runs/ (see experiments/README.md):
     python <repo>/figures/fig9_examples.py --label-dir "../real data"
 Each row: one participant-model pair. Left: a 10 s excerpt of the preprocessed reference (black) and prediction
-(red), as scored. Right: the lag-corrected mean beat templates used by SHAPE.
+(red), as scored. Right: the lag-corrected mean beat templates used by BMS (SHAPE in the code).
 Scores are taken from results/scores/rpfi_v2_ALL.csv (release scorer).
 """
 import argparse
